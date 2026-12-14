@@ -156,6 +156,17 @@ async def test_shadow_ban_and_lifecycle(h):
     assert h.rows[2]['is_alive'] is True
 
 
+async def test_save_unchanged_language(h, monkeypatch):
+    update = AsyncMock()
+    monkeypatch.setattr(settings, 'set_language', update)
+    await h.feed(text='/lang')
+    msgid = (await h.state_data())['language_message_id']
+    await h.feed(callback='lang:save', message_id=msgid)
+    update.assert_not_awaited()
+    assert await h.state_data() == {}
+    assert any(c.__api_method__ == 'setMyCommands' for c in h.session.calls)
+
+
 async def test_language_preview_save_stale_and_menu(h):
     await h.feed(text='/lang')
     msgid = (await h.state_data())['language_message_id']

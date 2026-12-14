@@ -57,7 +57,8 @@ async def language_callback(callback, bot, state, conn, user_row, i18n):
         if selected not in TRANSLATIONS:
             await callback.answer(i18n['stale'])
             return
-        await set_language(conn, callback.from_user.id, selected)
+        if selected != user_row['language']:
+            await set_language(conn, callback.from_user.id, selected)
         text = translate(selected)
         await set_menu(bot, callback.message.chat.id, text, user_row['role'])
         await callback.message.edit_text(text['saved'], reply_markup=None)
