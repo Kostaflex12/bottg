@@ -53,7 +53,7 @@ class Harness:
         self.bans = []
         self.session = Session()
         self.bot = Bot('123456789:TEST_TOKEN_FOR_LOCAL_TESTS_ONLY', session=self.session)
-        self.dp = build_dispatcher(MemoryStorage(), SimpleEventIsolation())
+        self.dp = build_dispatcher(MemoryStorage(), SimpleEventIsolation(), legacy=True)
         self.number = 0
         async def get(conn, uid):
             return self.rows.get(uid)

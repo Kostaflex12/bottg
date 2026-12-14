@@ -31,7 +31,7 @@ async def test_full_start_language_ban_and_statistics():
     bot = Bot('123456789:TEST_TOKEN_FOR_LOCAL_TESTS_ONLY', session=session)
     storage = RedisStorage(redis=Redis(**config.redis),key_builder=keys)
     isolation = RedisEventIsolation(redis=storage.redis,key_builder=keys)
-    dp = build_dispatcher(storage,isolation)
+    dp = build_dispatcher(storage,isolation,legacy=True)
     async with await psycopg.AsyncConnection.connect(**config.postgres,autocommit=True) as setup:
         await setup.execute(sql.SQL('CREATE SCHEMA {}').format(sql.Identifier(schema)))
         try:
